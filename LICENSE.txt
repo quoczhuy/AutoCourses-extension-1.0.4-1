@@ -1,0 +1,22 @@
+Auto Courses — Proprietary Software License & Copyright Notice
+Copyright (c) 2026 Tang Manh Khang. All Rights Reserved.
+
+PROPRIETARY AND CONFIDENTIAL
+
+1. Ownership:
+   This software, including all source code, compiled/obfuscated files, assets,
+   UI components, and documentation ("Software"), is the exclusive intellectual
+   property of the copyright holder.
+
+2. Prohibited Actions:
+   Without prior explicit written permission from the copyright holder, you may NOT:
+   - Reverse engineer, decompile, disassemble, deobfuscate, or attempt to derive
+     the source code or underlying algorithms of the Software.
+   - Use any automated tool, script, or Artificial Intelligence (AI) assistant to
+     deobfuscate, reconstruct, bypass protections, or extract proprietary logic.
+   - Copy, modify, adapt, redistribute, resell, sublicense, or publish any part
+     of the Software.
+
+3. Enforcement:
+   Unauthorized reverse engineering, tampering, or redistribution is strictly
+   prohibited and constitutes a violation of copyright and intellectual property laws.

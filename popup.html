@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Auto Courses</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>Auto Courses</h1>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <button id="btnToggleHud" class="mini-btn" type="button" title="Ẩn/Hiện bảng nổi trên trang">Ẩn bảng</button>
+        <label class="switch" title="Bật/Tắt tự động">
+          <input type="checkbox" id="enabled" />
+          <span class="slider"></span>
+        </label>
+      </div>
+    </header>
+
+    <div class="status-badge" id="statusText">Đang tải cấu hình...</div>
+    <div id="updateBanner" style="display:none;flex-direction:column;margin-bottom:8px;padding:7px 10px;border-radius:8px;font-size:12px;gap:4px;background:#fef3c7;border:1px solid #f59e0b;color:#92400e;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <span id="updateBannerText" style="font-weight:600;"></span>
+        <a id="updateBannerLink" href="#" target="_blank" style="flex-shrink:0;padding:3px 8px;border-radius:6px;background:#d97706;color:#fff;text-decoration:none;font-weight:600;font-size:11px;">Cập nhật</a>
+      </div>
+      <div id="updateBannerNotes" style="display:none;font-size:11px;line-height:1.35;white-space:pre-line;opacity:0.95;"></div>
+    </div>
+
+    <section class="settings" id="loginSection">
+      <div class="section-title">Đăng nhập để sử dụng</div>
+      <div class="field-col">
+        <label for="loginUsername">Tài khoản:</label>
+        <input type="text" id="loginUsername" placeholder="Nhập tài khoản" autocomplete="off" />
+      </div>
+      <div class="field-col">
+        <label for="loginPassword">Mật khẩu (tối thiểu 8 ký tự):</label>
+        <input type="password" id="loginPassword" minlength="8" placeholder="Ít nhất 8 ký tự..." autocomplete="new-password" />
+      </div>
+      <div style="display:flex;gap:6px;">
+        <button id="btnLogin" class="btn btn-primary" type="button" style="flex:1;">Đăng nhập</button>
+        <button id="btnRegister" class="btn btn-secondary" type="button" style="flex:1;background:#0f766e;color:#fff;">Đăng ký Free 12h</button>
+      </div>
+    </section>
+
+    <div id="mainAppSection" style="display:none;flex-direction:column;gap:10px;">
+      <section class="settings" id="accountBar">
+        <div class="section-row">
+          <span id="loggedUserText" style="font-weight:600;font-size:12px;">Đã đăng nhập</span>
+          <div style="display:flex;gap:4px;">
+            <button id="btnRefreshQuota" class="mini-btn" type="button" title="Làm mới lượt AI">Làm mới</button>
+            <button id="btnLogout" class="mini-btn" type="button">Đăng xuất</button>
+          </div>
+        </div>
+        <div id="quotaText" style="font-size:12px;color:#334155;">Lượt AI còn lại: --</div>
+      </section>
+
+      <div style="display:flex;gap:6px;" id="modeSwitchBar">
+        <button id="btnModeRikkei" class="mini-btn" type="button" style="flex:1;padding:6px 8px;">Rikkei LMS</button>
+        <button id="btnModeUniversal" class="mini-btn" type="button" style="flex:1;padding:6px 8px;">Web Quiz khác</button>
+      </div>
+
+      <section class="settings" id="universalSection">
+        <div class="section-title">Giải Quiz mọi trang web</div>
+        <label class="checkbox-row">
+          <input type="checkbox" id="universalAutoClick" checked />
+          <span>Tự click chọn đáp án trên trang (nếu nhận diện được)</span>
+        </label>
+        <label class="checkbox-row">
+          <input type="checkbox" id="universalAutoSubmit" />
+          <span>Tự bấm Nộp / Qua câu tiếp theo sau khi chọn</span>
+        </label>
+        <button id="btnUniversalSolve" class="btn btn-primary" type="button" style="background:#0f766e;">Chụp &amp; Giải Quiz trang này</button>
+        <div id="universalResultBox" style="display:none;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:8px;font-size:12px;line-height:1.4;color:#0f172a;max-height:170px;overflow:auto;"></div>
+      </section>
+
+      <section class="settings" id="upgradeSection">
+        <div class="section-title">Gia hạn / Nâng cấp gói</div>
+        <div id="currentPlanNotice" style="font-size:11px;color:#475569;line-height:1.35;"></div>
+        <div class="field-col">
+          <select id="upgradePlan">
+            <option value="1m">1 tháng (20k) — 50 lượt/tuần</option>
+            <option value="3m">3 tháng (40k) — 70 lượt/tuần</option>
+            <option value="6m">6 tháng (80k) — 100 lượt/tuần</option>
+          </select>
+        </div>
+        <div class="field-col">
+          <input type="text" id="upgradeNote" placeholder="Ghi chú (SĐT/Zalo hoặc mã CK)..." autocomplete="off" />
+        </div>
+        <button id="btnRequestUpgrade" class="btn btn-secondary" type="button" style="background:#d97706;color:#fff;">Xác nhận &amp; Lấy mã QR</button>
+        <div id="popupQrBox" style="display:none;flex-direction:column;align-items:center;gap:6px;background:#f8fafc;border:1px solid #cbd5e1;padding:8px;border-radius:8px;">
+          <img id="popupQrImg" alt="VietQR" style="width:180px;height:180px;object-fit:contain;" />
+          <div id="popupQrInfo" style="font-size:12px;text-align:center;line-height:1.4;color:#0f172a;"></div>
+          <div style="display:flex;gap:6px;width:100%;">
+            <button id="btnCheckPayment" class="btn btn-primary" type="button" style="flex:1;width:auto;padding:6px 10px;font-size:12px;white-space:nowrap;">Kiểm tra thanh toán</button>
+            <button id="btnCancelPayment" class="btn btn-secondary" type="button" style="flex:0 0 auto;width:auto;padding:6px 12px;font-size:12px;background:#ef4444;color:#fff;white-space:nowrap;">Hủy QR</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="settings" id="progressSection">
+      <div class="section-row">
+        <span class="section-title">Tiến độ khóa học</span>
+        <button id="btnScanProgress" class="mini-btn" type="button">Quét lại</button>
+      </div>
+      <div id="progressSummary" class="progress-summary">Chưa quét dữ liệu...</div>
+      <div id="sessionList" class="session-list"></div>
+    </section>
+
+    <section class="settings" id="rikkeiSettingsSection">
+      <div class="section-title">Điều hướng bài học (Rikkei LMS)</div>
+      <label class="checkbox-row">
+        <input type="checkbox" id="autoExpandSessions" />
+        <span>Tự bung tất cả các buổi (Session)</span>
+      </label>
+
+      <label class="checkbox-row">
+        <input type="checkbox" id="autoOpenLesson" />
+        <span>Tự mở bài học đang học / kế tiếp</span>
+      </label>
+
+      <label class="checkbox-row">
+        <input type="checkbox" id="autoAdvanceStage" />
+        <span>Tự bấm "Hoàn thành chặng / bài học" khi mở khóa</span>
+      </label>
+
+      <label class="checkbox-row">
+        <input type="checkbox" id="autoPlayVideo" />
+        <span>Tự động tắt tiếng & phát Video khi mở bài</span>
+      </label>
+
+      <label class="checkbox-row">
+        <input type="checkbox" id="autoSkipVideo" checked />
+        <span>Tự skip Video ở phần đầu bài học LMS</span>
+      </label>
+
+      <label class="checkbox-row">
+        <input type="checkbox" id="autoAnswerVideoCheckpoint" />
+        <span>Tự trả lời câu hỏi nhỏ giữa Video bằng Gemini</span>
+      </label>
+
+      <div class="input-row">
+        <label for="playbackRate">Tốc độ Video:</label>
+        <select id="playbackRate" style="width: 80px; padding: 4px 6px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px;">
+          <option value="1">1x</option>
+          <option value="1.25">1.25x</option>
+          <option value="1.5">1.5x</option>
+          <option value="2">2x</option>
+        </select>
+      </div>
+
+      <div class="input-row">
+        <label for="delaySeconds">Độ trễ (giây):</label>
+        <input type="number" id="delaySeconds" min="0.5" max="30" step="0.5" value="2" />
+      </div>
+
+      <label class="checkbox-row">
+        <input type="checkbox" id="autoSubmitAnswer" />
+        <span>Tự bấm Nộp/Kiểm tra sau khi AI điền đáp án</span>
+      </label>
+    </section>
+
+    <section class="actions" id="rikkeiActionsSection">
+      <button id="btnExpandNow" class="btn btn-secondary">Bung tất cả buổi ngay</button>
+      <button id="btnOpenNextNow" class="btn btn-primary">Mở bài tiếp theo ngay</button>
+      <button id="btnAnswerAI" class="btn btn-ai">Trả lời câu hỏi bằng Gemini</button>
+    </section>
+    </div>
+  </div>
+
+  <script src="popup.js" defer></script>
+</body>
+</html>

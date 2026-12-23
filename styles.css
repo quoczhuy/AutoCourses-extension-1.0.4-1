@@ -1,0 +1,247 @@
+#rikkei-auto-hud {
+  position: fixed;
+  right: 16px;
+  bottom: 72px;
+  z-index: 2147483647;
+  background: rgba(15, 23, 42, 0.94);
+  color: #f8fafc;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 316px;
+  min-width: 316px;
+  max-width: 316px;
+  box-sizing: border-box;
+  backdrop-filter: blur(6px);
+}
+
+#rikkei-auto-hud .hud-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  cursor: grab;
+  user-select: none;
+}
+
+#rikkei-auto-hud .hud-top:active {
+  cursor: grabbing;
+}
+
+#rikkei-auto-hud .hud-title {
+  font-weight: 700;
+  font-size: 12px;
+  color: #93c5fd;
+  white-space: nowrap;
+}
+
+#rikkei-auto-hud .hud-status {
+  color: #cbd5e1;
+  font-size: 11px;
+  line-height: 1.35;
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
+}
+
+#rikkei-auto-hud .hud-actions {
+  display: flex;
+  gap: 6px;
+}
+
+#rikkei-auto-hud button {
+  flex: 1;
+  border: none;
+  border-radius: 6px;
+  padding: 5px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  background: #334155;
+  color: #f8fafc;
+  transition: background 0.15s ease;
+}
+
+#rikkei-auto-hud button:hover {
+  background: #475569;
+}
+
+#rikkei-auto-hud button.primary {
+  background: #2563eb;
+}
+
+#rikkei-auto-hud button.primary:hover {
+  background: #1d4ed8;
+}
+
+#rikkei-auto-hud button.ai {
+  background: #7c3aed;
+}
+
+#rikkei-auto-hud button.ai:hover {
+  background: #6d28d9;
+}
+
+#rikkei-auto-hud .hud-settings {
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(148, 163, 184, 0.25);
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+#rikkei-auto-hud .hud-settings.open {
+  display: flex;
+}
+
+#rikkei-auto-hud .hud-settings label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: #e2e8f0;
+  cursor: pointer;
+}
+
+#rikkei-auto-hud .hud-settings input[type="text"],
+#rikkei-auto-hud .hud-settings input[type="password"],
+#rikkei-auto-hud .hud-settings select {
+  width: 100%;
+  padding: 4px 6px;
+  border-radius: 5px;
+  border: 1px solid #475569;
+  background: #1e293b;
+  color: #f8fafc;
+  font-size: 11px;
+}
+
+#rikkei-auto-hud .hud-login {
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+#rikkei-auto-hud .hud-login-sub {
+  font-size: 11px;
+  color: #94a3b8;
+  line-height: 1.35;
+}
+
+#rikkei-auto-hud .hud-field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+#rikkei-auto-hud .hud-field label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #cbd5e1;
+}
+
+#rikkei-auto-hud .hud-pass-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+#rikkei-auto-hud .hud-login input {
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid #475569;
+  background: #1e293b;
+  color: #f8fafc;
+  font-size: 12px;
+  outline: none;
+}
+
+#rikkei-auto-hud .hud-login input:focus {
+  border-color: #3b82f6;
+}
+
+#rikkei-auto-hud .hud-eye-btn {
+  position: absolute;
+  right: 4px;
+  flex: 0 0 auto;
+  padding: 2px 6px;
+  background: transparent;
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+#rikkei-auto-hud .hud-eye-btn:hover {
+  background: rgba(148, 163, 184, 0.15);
+  color: #f8fafc;
+}
+
+#rikkei-auto-hud .hud-status.is-error {
+  background: rgba(239, 68, 68, 0.18);
+  color: #fca5a5;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(239, 68, 68, 0.35);
+}
+
+#rikkei-auto-hud .hud-status.is-success {
+  background: rgba(34, 197, 94, 0.16);
+  color: #86efac;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+#rikkei-auto-hud.is-minimized {
+  width: auto;
+  min-width: 0;
+  max-width: none;
+  padding: 0;
+  background: transparent;
+  backdrop-filter: none;
+  border-radius: 10px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+  cursor: grab;
+}
+
+#rikkei-auto-hud.is-minimized:active {
+  cursor: grabbing;
+}
+
+#rikkei-auto-hud.is-minimized > :not(.hud-mini-pill) {
+  display: none !important;
+}
+
+#rikkei-auto-hud .hud-mini-pill {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  user-select: none;
+}
+
+#rikkei-auto-hud .hud-mini-pill img {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+[data-ac-nav-locked="1"] {
+  pointer-events: none !important;
+  opacity: 0.5 !important;
+  cursor: not-allowed !important;
+}
+
+#rikkei-auto-hud.is-minimized .hud-mini-pill {
+  display: flex;
+}
